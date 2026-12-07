@@ -291,6 +291,31 @@ function OpportunityResearchPanel({ language }: { language: Language }) {
           {hi ? "किसी अवसर को Verified तभी माना जाएगा जब आधिकारिक स्रोत, जाँच की तारीख और SIF पात्रता समीक्षा दर्ज हो। AI का अनुमान पात्रता का प्रमाण नहीं है।" : "Mark an opportunity Verified only after recording an official source, review date and SIF eligibility assessment. An AI estimate is not proof of eligibility."}
         </div>
       </div>
+      <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-extrabold">{hi ? "प्रारंभिक रिसर्च लीड्स" : "Initial research leads"}</h3>
+          <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">{hi ? "समीक्षा आवश्यक" : "Needs review"}</span>
+        </div>
+        <div className="mt-4 grid gap-3">
+          <article className="rounded-xl border border-stone-100 p-4">
+            <p className="text-sm font-bold">Balrampur Chini Mills Limited</p>
+            <p className="mt-1 text-xs leading-5 text-stone-600">{hi ? "FY 2025-26 की आधिकारिक CSR योजना में उत्तर प्रदेश के लिए पशु कल्याण, शिक्षा, स्वास्थ्य और ग्रामीण विकास शामिल हैं। यह थीमैटिक मेल है, खुला आवेदन नहीं।" : "Its official FY 2025-26 CSR plan includes animal welfare, education, healthcare and rural development in Uttar Pradesh. This is thematic alignment, not an open application."}</p>
+            <a className="mt-2 inline-block text-xs font-bold text-emerald-800 underline" href="https://chini.com/wp-content/uploads/2025/05/List-of-CSR-Projects-Approved-by-Board-of-Directors-for-FY-2025-26.pdf" target="_blank" rel="noreferrer">{hi ? "आधिकारिक CSR योजना देखें" : "View official CSR plan"}</a>
+          </article>
+          <article className="rounded-xl border border-stone-100 p-4">
+            <p className="text-sm font-bold">HDFC Bank — Parivartan</p>
+            <p className="mt-1 text-xs leading-5 text-stone-600">{hi ? "शिक्षा, कौशल, ग्रामीण विकास और स्वास्थ्य प्रमुख क्षेत्र हैं; वर्तमान आवेदन विंडो सत्यापित नहीं हुई।" : "Education, skilling, rural development and healthcare are focus areas; no current application window was verified."}</p>
+            <a className="mt-2 inline-block text-xs font-bold text-emerald-800 underline" href="https://v.hdfcbank.com/content/dam/hdfc-aem-microsites/csr/pdfs/state-report/CSR_Booklet_PanIndia_December2023.pdf" target="_blank" rel="noreferrer">{hi ? "आधिकारिक CSR पुस्तिका देखें" : "View official CSR booklet"}</a>
+          </article>
+          <article className="rounded-xl border border-stone-100 p-4">
+            <p className="text-sm font-bold">Animal Welfare Board of India (AWBI)</p>
+            <p className="mt-1 text-xs leading-5 text-stone-600">{hi ? "पशु चिकित्सा और आश्रय सहायता योजनाएँ हैं, लेकिन AWBI मान्यता व पिछले तीन वर्षों के audited accounts/annual reports की शर्त जाँचनी होगी। अभी SIF के लिए तैयार नहीं।" : "Veterinary and shelter assistance schemes exist, but AWBI recognition and three years of audited accounts/annual reports are required. Not ready for SIF yet."}</p>
+            <a className="mt-2 inline-block text-xs font-bold text-emerald-800 underline" href="https://www.awbi.gov.in/view/index/financial-assistance" target="_blank" rel="noreferrer">{hi ? "AWBI वित्तीय सहायता देखें" : "View AWBI financial assistance"}</a>
+          </article>
+        </div>
+        <p className="mt-4 rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-900">{hi ? "महत्वपूर्ण: SIF का CSR-1 अभी लंबित है और दस्तावेज़ी कार्य-अवधि लगभग 1.5 वर्ष है। इसलिए किसी भी CSR पात्रता या खुली Grant का दावा नहीं किया गया है।" : "Important: SIF's CSR-1 is pending and its documented operating history is about 1.5 years. No CSR eligibility or open grant is being claimed."}</p>
+        <p className="mt-3 text-[11px] text-stone-400">{hi ? "स्रोत जाँच: 7 दिसंबर 2026 • किसी फंडर से संपर्क या आवेदन नहीं किया गया।" : "Sources checked: 7 December 2026 • No funder contacted and no application submitted."}</p>
+      </div>
       <div className="grid gap-4 xl:grid-cols-2">
         <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
           <h3 className="font-extrabold">{hi ? "SIF के प्राथमिक कार्यक्रम" : "SIF programme priorities"}</h3>
