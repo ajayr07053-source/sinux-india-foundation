@@ -218,7 +218,7 @@ export default function FundraisingManagerPage() {
             </>
           )}
 
-          {section === "opportunities" && <EmptyPanel title={t.opportunities} body={t.emptyOpp} note={t.sourceRule} />}
+          {section === "opportunities" && <OpportunityResearchPanel language={language} /> }
           {section === "organizations" && <EmptyPanel title={t.organizations} body={t.emptyOrg} />}
           {section === "proposals" && <EmptyPanel title={t.proposals} body={t.emptyProp} note={language === "hi" ? "प्रस्ताव भेजने से पहले संस्था की तथ्य-जाँच और आपकी मंजूरी अनिवार्य होगी।" : "Fact-checking and your approval will be required before any proposal is sent."} />}
           {section === "approvals" && <EmptyPanel title={t.approvals} body={t.emptyApproval} note={t.safetyBody} />}
@@ -255,6 +255,75 @@ function EmptyPanel({ title, body, note }: { title: string; body: string; note?:
       <h2 className="text-xl font-extrabold">{title}</h2>
       <p className="mt-3 text-sm leading-6 text-stone-600">{body}</p>
       {note && <p className="mt-4 rounded-xl bg-stone-50 p-4 text-xs leading-5 text-stone-500">{note}</p>}
+    </div>
+  );
+}
+
+
+function OpportunityResearchPanel({ language }: { language: Language }) {
+  const hi = language === "hi";
+  const focusAreas = hi
+    ? [
+        ["पशु कल्याण और आपातकालीन उपचार", "घायल/बीमार पशुओं की सहायता, उपचार तक पहुँच और पशु एम्बुलेंस जैसी वास्तविक जरूरतें।"],
+        ["पशु रिफ्लेक्टिव बेल्ट व सड़क सुरक्षा", "गन्ना-ट्रक मार्गों पर पशुओं की दृश्यता बढ़ाने और दुर्घटना रोकथाम के लिए बेल्ट वितरण/जागरूकता।"],
+        ["निःशुल्क डिजिटल शिक्षा", "गरीब बच्चों के लिए कंप्यूटर शिक्षा, डिजिटल साक्षरता और कौशल विकास।"],
+        ["स्वच्छता व सामुदायिक स्वास्थ्य शिविर", "स्थानीय स्वच्छता, स्वास्थ्य-जागरूकता और समुदाय-आधारित शिविर।"],
+        ["भविष्य का पशु आश्रय", "केवल भविष्य की योजना के रूप में; वर्तमान में संचालित गौशाला/भूमि होने का दावा नहीं।"],
+      ]
+    : [
+        ["Animal welfare & emergency care", "Support for injured/sick animals, access to treatment and needs such as animal ambulances."],
+        ["Reflective cattle belts & road safety", "Visibility and accident-prevention work on sugarcane-truck routes."],
+        ["Free digital education", "Computer education, digital literacy and skills for children from low-income families."],
+        ["Cleanliness & community health camps", "Local cleanliness, health awareness and community-led camps."],
+        ["Future animal shelter", "A future plan only; do not claim an operating gaushala or land today."],
+      ];
+  const checks = hi
+    ? ["आधिकारिक कंपनी/फाउंडेशन वेबसाइट या सरकारी पोर्टल", "CSR नीति / वार्षिक रिपोर्ट / आधिकारिक आवेदन दिशानिर्देश", "उत्तर प्रदेश या लक्षित जिले में कार्य की पात्रता", "NGO की कानूनी/वित्तीय पात्रता और आवश्यक दस्तावेज", "अंतिम तिथि, आवेदन माध्यम और संपर्क का प्रमाण"]
+    : ["Official company/foundation website or government portal", "CSR policy, annual report or official application guidelines", "Eligibility for Uttar Pradesh or the target district", "NGO legal/financial eligibility and required documents", "Evidence for deadline, application route and contact"];
+  return (
+    <div className="space-y-5">
+      <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+        <p className="text-xs font-bold uppercase tracking-wider text-[#b85a39]">{hi ? "शोध कार्यक्षेत्र" : "Research workspace"}</p>
+        <h2 className="mt-2 text-xl font-extrabold">{hi ? "CSR कंपनी और Grant अवसर खोजें" : "Research CSR companies & grant opportunities"}</h2>
+        <p className="mt-2 text-sm leading-6 text-stone-600">{hi ? "यह स्क्रीन शोध की रूपरेखा है। अभी कोई कंपनी, खुली grant, राशि या deadline सत्यापित करके दर्ज नहीं की गई है।" : "This is the research framework. No company, open grant, amount or deadline has been verified or entered yet."}</p>
+        <div className="mt-4 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+          <strong>{hi ? "सत्यापन नियम: " : "Verification rule: "}</strong>
+          {hi ? "किसी अवसर को Verified तभी माना जाएगा जब आधिकारिक स्रोत, जाँच की तारीख और SIF पात्रता समीक्षा दर्ज हो। AI का अनुमान पात्रता का प्रमाण नहीं है।" : "Mark an opportunity Verified only after recording an official source, review date and SIF eligibility assessment. An AI estimate is not proof of eligibility."}
+        </div>
+      </div>
+      <div className="grid gap-4 xl:grid-cols-2">
+        <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+          <h3 className="font-extrabold">{hi ? "SIF के प्राथमिक कार्यक्रम" : "SIF programme priorities"}</h3>
+          <div className="mt-4 space-y-3">
+            {focusAreas.map(([name, detail]) => (
+              <div key={name} className="border-b border-stone-100 pb-3 last:border-0 last:pb-0">
+                <p className="text-sm font-bold text-stone-800">{name}</p>
+                <p className="mt-1 text-xs leading-5 text-stone-500">{detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+          <h3 className="font-extrabold">{hi ? "हर अवसर के लिए अनिवार्य जाँच" : "Required checks for every opportunity"}</h3>
+          <ul className="mt-4 space-y-3">
+            {checks.map((item, index) => (
+              <li key={item} className="flex gap-3 text-sm leading-5 text-stone-600">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#eaf1eb] text-xs font-black text-[#24583d]">{index + 1}</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <h3 className="font-extrabold">{hi ? "ट्रैकिंग स्टेटस" : "Tracking statuses"}</h3>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {(hi ? ["नया", "शोध जारी", "समीक्षा आवश्यक", "सत्यापित", "शॉर्टलिस्ट", "प्रस्ताव तैयार", "जमा", "स्वीकृत / अस्वीकृत / बंद"] : ["New", "Researching", "Needs review", "Verified", "Shortlisted", "Proposal in progress", "Submitted", "Won / Lost / Closed"]).map((status) => (
+            <span key={status} className="rounded-full bg-stone-100 px-3 py-2 text-xs font-semibold text-stone-700">{status}</span>
+          ))}
+        </div>
+        <p className="mt-4 text-xs leading-5 text-stone-500">{hi ? "डेटाबेस और भूमिका-आधारित अनुमति लागू होने तक यह केवल कार्य-रूपरेखा है; यहाँ दर्ज जानकारी सेव नहीं होती।" : "Until the database and role-based permissions are implemented, this is a workflow preview only; entries are not saved here."}</p>
+      </div>
     </div>
   );
 }
