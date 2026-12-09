@@ -72,7 +72,7 @@ export default function CentralAdminDashboard() {
         router.replace("/login?error=unauthorized");
         return;
       }
-      setProfile({ full_name: member.email || user.email, role: member.role });
+      setProfile({ id: user.id, full_name: member.email || user.email, role: member.role });
       setAuthLoading(false);
       fetchAllRecords();
     };
