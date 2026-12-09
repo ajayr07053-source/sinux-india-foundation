@@ -6,10 +6,17 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { FOUNDATION_CONFIG } from "@/config/foundation";
 
+const pillars = [
+  { icon: "🐄", title: "Gau Seva", subtitle: "गौसेवा और पशु कल्याण", tone: "bg-blue-50 text-blue-800" },
+  { icon: "📚", title: "Education", subtitle: "शिक्षा और विकास", tone: "bg-emerald-50 text-emerald-700" },
+  { icon: "✚", title: "Health Mission", subtitle: "स्वास्थ्य सेवा", tone: "bg-orange-50 text-orange-600" },
+  { icon: "🤝", title: "Society Service", subtitle: "समाज सेवा", tone: "bg-green-50 text-green-700" },
+];
+
 export default function LoginPage() {
   const supabase = useMemo(() => createClient(), []);
   const router = useRouter();
-  const [email, setEmail] = useState(FOUNDATION_CONFIG.contact.email);
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -27,113 +34,108 @@ export default function LoginPage() {
     });
     if (error || !data.user) {
       setLoading(false);
-      setErrorMsg("लॉगिन नहीं हो पाया। कृपया अपना आधिकारिक ईमेल और सही पासवर्ड जाँचें। यदि समस्या बनी रहे, तो संस्था के सिस्टम एडमिन से संपर्क करें।");
+      setErrorMsg("लॉगिन नहीं हो पाया। कृपया अपना आधिकारिक ईमेल और पासवर्ड जाँचें। समस्या बनी रहे तो सिस्टम एडमिन से संपर्क करें।");
       return;
     }
     router.push("/admin");
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f5f7f5] px-4 py-10 text-[#17231c] sm:px-6">
-      <div className="w-full max-w-[440px]">
-        <div className="mb-7 flex flex-col items-center text-center">
-          <div className="flex h-[76px] w-[76px] items-center justify-center overflow-hidden rounded-2xl border border-[#e6ece7] bg-white p-2 shadow-sm">
-            {!logoFailed ? (
-              <img
-                src="/images/sif-logo.png"
-                alt="Sinux India Foundation"
-                className="h-full w-full object-contain"
-                onError={() => setLogoFailed(true)}
-              />
-            ) : (
-              <span className="text-2xl font-black tracking-tight text-[#24583f]">SIF</span>
-            )}
+    <main className="relative min-h-screen overflow-hidden bg-[#f4f7fb] text-[#122b4d]">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-orange-500 via-white to-green-600" />
+      <div className="pointer-events-none absolute -left-32 top-56 h-80 w-80 rounded-full bg-emerald-100/60 blur-3xl" />
+      <div className="pointer-events-none absolute -right-32 bottom-32 h-96 w-96 rounded-full bg-orange-100/60 blur-3xl" />
+
+      <div className="relative mx-auto flex min-h-screen w-full max-w-[1440px] flex-col px-4 pb-5 pt-8 sm:px-7 lg:px-10">
+        <header className="mb-7 flex flex-col items-center text-center">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <div className="flex h-[66px] w-[66px] items-center justify-center overflow-hidden rounded-2xl border border-blue-100 bg-white p-2 shadow-sm sm:h-[78px] sm:w-[78px]">
+              {!logoFailed ? (
+                <img src="/images/sif-logo.png" alt="Sinux India Foundation logo" className="h-full w-full object-contain" onError={() => setLogoFailed(true)} />
+              ) : (
+                <span className="text-2xl font-black tracking-tight text-[#0c3970]">SIF</span>
+              )}
+            </div>
+            <div className="text-left">
+              <h1 className="text-[25px] font-extrabold leading-tight tracking-tight text-[#0b3972] sm:text-4xl">Sinux India</h1>
+              <p className="text-[19px] font-bold leading-tight text-[#0b3972] sm:text-[27px]">Foundation</p>
+              <p className="mt-1 inline-block rounded-full bg-emerald-600 px-3 py-1 text-[10px] font-semibold text-white sm:text-xs">सेवा | शिक्षा | सशक्तिकरण | गौसेवा</p>
+            </div>
           </div>
-          <h1 className="mt-4 text-xl font-bold tracking-tight text-[#183b2c] sm:text-2xl">
-            {FOUNDATION_CONFIG.name}
-          </h1>
-          <p className="mt-1 text-sm text-[#68766d]">सेवा | शिक्षा | सशक्तिकरण | गौसेवा</p>
-        </div>
+          <div className="mt-5 h-[3px] w-44 rounded-full bg-gradient-to-r from-orange-500 via-white to-green-600 shadow-sm" />
+        </header>
 
-        <section className="rounded-2xl border border-[#e5ebe6] bg-white px-6 py-7 shadow-[0_16px_45px_-28px_rgba(24,59,44,0.28)] sm:px-9 sm:py-9">
-          <div className="mb-7">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#397253]">SECURE STAFF PORTAL</p>
-            <h2 className="mt-2 text-[26px] font-bold tracking-tight text-[#1b2b21]">लॉगिन करें</h2>
-            <p className="mt-1.5 text-sm leading-6 text-[#718077]">डिजिटल कार्यालय में प्रवेश के लिए अपना अधिकृत ईमेल और पासवर्ड दर्ज करें।</p>
-          </div>
+        <div className="grid flex-1 items-center gap-7 lg:grid-cols-[minmax(190px,1fr)_minmax(420px,590px)_minmax(190px,1fr)] lg:gap-9">
+          <aside className="hidden flex-col items-center justify-center text-center lg:flex">
+            <div className="flex h-48 w-48 items-center justify-center rounded-full border-[10px] border-white bg-gradient-to-br from-emerald-50 to-orange-50 text-[112px] shadow-[0_20px_55px_-28px_rgba(14,55,103,0.4)]">🐄</div>
+            <p className="mt-6 max-w-[250px] font-serif text-3xl font-bold italic leading-tight text-[#0c3970]">गौसेवा ही सच्ची सेवा है...</p>
+            <div className="mt-4 h-1 w-24 rounded-full bg-orange-500" />
+            <p className="mt-4 max-w-[250px] text-sm leading-6 text-slate-500">करुणा, सेवा और सहयोग के संकल्प के साथ।</p>
+          </aside>
 
-          <form onSubmit={handleLogin} className="space-y-5">
-            {errorMsg && (
-              <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-3 text-sm leading-6 text-red-700">
-                {errorMsg}
-              </div>
-            )}
-
-            <div>
-              <label htmlFor="sif-email" className="mb-2 block text-sm font-semibold text-[#34443a]">
-                आधिकारिक ईमेल <span className="text-[#87948b]">/ Email</span>
-              </label>
-              <input
-                id="sif-email"
-                required
-                autoComplete="username"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="h-12 w-full rounded-lg border border-[#dce5de] bg-white px-3.5 text-[15px] text-[#1d2b22] outline-none transition placeholder:text-[#9aa69e] hover:border-[#b8c9bd] focus:border-[#397253] focus:ring-4 focus:ring-[#397253]/10"
-              />
+          <section className="w-full rounded-[26px] border border-white bg-white/95 p-5 shadow-[0_24px_75px_-35px_rgba(12,47,88,0.38)] sm:p-8">
+            <div className="rounded-2xl bg-gradient-to-r from-[#082f61] to-[#124d8b] px-4 py-5 text-center text-white shadow-md">
+              <div className="mx-auto mb-2 flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-white/10 text-2xl">♙</div>
+              <p className="text-xl font-bold tracking-tight sm:text-2xl">SIF Enterprise Portal</p>
+              <p className="mt-1 text-sm text-blue-100 sm:text-base">Admin / Staff / Volunteer Login</p>
             </div>
 
-            <div>
-              <label htmlFor="sif-password" className="mb-2 block text-sm font-semibold text-[#34443a]">
-                पासवर्ड <span className="text-[#87948b]">/ Password</span>
-              </label>
-              <div className="relative">
-                <input
-                  id="sif-password"
-                  required
-                  autoComplete="current-password"
-                  type={showPass ? "text" : "password"}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="अपना पासवर्ड दर्ज करें"
-                  className="h-12 w-full rounded-lg border border-[#dce5de] bg-white px-3.5 pr-20 text-[15px] text-[#1d2b22] outline-none transition placeholder:text-[#9aa69e] hover:border-[#b8c9bd] focus:border-[#397253] focus:ring-4 focus:ring-[#397253]/10"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPass((value) => !value)}
-                  aria-label={showPass ? "पासवर्ड छिपाएँ" : "पासवर्ड दिखाएँ"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded px-2 py-1 text-xs font-semibold text-[#397253] hover:bg-[#f0f5f1]"
-                >
-                  {showPass ? "छिपाएँ" : "दिखाएँ"}
-                </button>
-              </div>
+            <div className="mb-6 mt-7">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#17804d]">SECURE DIGITAL OFFICE</p>
+              <h2 className="mt-2 text-2xl font-extrabold text-[#102f55] sm:text-[28px]">स्वागत है</h2>
+              <p className="mt-1 text-sm leading-6 text-slate-500">डिजिटल कार्यालय में प्रवेश के लिए अपना अधिकृत ईमेल और पासवर्ड दर्ज करें।</p>
             </div>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="flex h-12 w-full items-center justify-center rounded-lg bg-[#24583f] px-4 text-sm font-semibold text-white transition hover:bg-[#1c4933] focus:outline-none focus:ring-4 focus:ring-[#24583f]/20 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {loading ? "लॉगिन सत्यापित हो रहा है..." : "डैशबोर्ड में लॉगिन करें"}
-            </button>
-          </form>
+            <form onSubmit={handleLogin} className="space-y-5">
+              {errorMsg && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700">{errorMsg}</div>}
+              <div>
+                <label htmlFor="sif-email" className="mb-2 block text-sm font-bold text-slate-700">आधिकारिक ईमेल <span className="font-medium text-slate-400">/ Email</span></label>
+                <div className="flex h-12 items-center rounded-xl border border-slate-200 bg-slate-50 px-3 transition focus-within:border-blue-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-blue-100">
+                  <span className="mr-3 text-xl text-[#174b85]" aria-hidden="true">✉</span>
+                  <input id="sif-email" required autoComplete="username" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-slate-800 outline-none placeholder:text-slate-400" />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="sif-password" className="mb-2 block text-sm font-bold text-slate-700">पासवर्ड <span className="font-medium text-slate-400">/ Password</span></label>
+                <div className="flex h-12 items-center rounded-xl border border-slate-200 bg-slate-50 px-3 transition focus-within:border-blue-500 focus-within:bg-white focus-within:ring-4 focus-within:ring-blue-100">
+                  <span className="mr-3 text-xl text-[#174b85]" aria-hidden="true">▣</span>
+                  <input id="sif-password" required autoComplete="current-password" type={showPass ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="अपना पासवर्ड दर्ज करें" className="h-full min-w-0 flex-1 bg-transparent text-[15px] text-slate-800 outline-none placeholder:text-slate-400" />
+                  <button type="button" onClick={() => setShowPass((value) => !value)} className="ml-2 rounded-lg px-2 py-1 text-xs font-bold text-[#15508d] hover:bg-blue-50" aria-label={showPass ? "पासवर्ड छिपाएँ" : "पासवर्ड दिखाएँ"}>{showPass ? "छिपाएँ" : "दिखाएँ"}</button>
+                </div>
+              </div>
+              <button type="submit" disabled={loading} className="flex h-13 min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-[#07366e] to-[#14569a] px-4 py-3.5 text-base font-bold text-white shadow-lg shadow-blue-900/15 transition hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-60">
+                <span aria-hidden="true" className="text-xl">➜</span>{loading ? "लॉगिन सत्यापित हो रहा है..." : "डैशबोर्ड में लॉगिन करें"}
+              </button>
+            </form>
 
-          <div className="mt-6 flex items-center justify-center gap-2 border-t border-[#edf1ed] pt-5 text-xs text-[#7a887f]">
-            <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4 text-[#397253]" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-              <path d="M10 2.5 16 5v4.4c0 3.7-2.5 6.4-6 8.1-3.5-1.7-6-4.4-6-8.1V5l6-2.5Z" />
-              <path d="m7.5 9.8 1.7 1.7 3.4-3.5" />
-            </svg>
-            केवल अधिकृत Admin और Staff के लिए
-          </div>
-        </section>
+            <div className="mt-6 flex items-center justify-center gap-2 border-t border-slate-100 pt-5 text-xs font-medium text-slate-500">
+              <span className="text-base text-emerald-600" aria-hidden="true">⛨</span>
+              केवल अधिकृत Admin और Staff के लिए
+            </div>
+            <div className="mt-4 text-center">
+              <Link href="/" className="text-sm font-bold text-[#124d8b] transition hover:text-emerald-700">← मुख्य वेबसाइट पर वापस जाएँ</Link>
+            </div>
+          </section>
 
-        <div className="mt-6 text-center">
-          <Link href="/" className="text-sm font-medium text-[#53665a] transition hover:text-[#24583f]">
-            ← मुख्य वेबसाइट पर वापस जाएँ
-          </Link>
-          <p className="mt-5 text-[11px] text-[#9aa69e]">© {new Date().getFullYear()} Sinux India Foundation</p>
+          <aside className="hidden flex-col justify-center gap-4 lg:flex">
+            {pillars.map((item) => (
+              <div key={item.title} className="flex items-center gap-4 rounded-2xl border border-white/80 bg-white/75 p-3 shadow-sm backdrop-blur">
+                <div className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-2xl shadow-inner ${item.tone}`}>{item.icon}</div>
+                <div><p className="font-bold text-[#123c70]">{item.title}</p><p className="mt-0.5 text-xs text-slate-500">{item.subtitle}</p></div>
+              </div>
+            ))}
+          </aside>
         </div>
+
+        <footer className="mt-8 overflow-hidden rounded-2xl bg-[#082f61] px-4 py-4 text-white shadow-lg sm:px-6">
+          <div className="flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+            <div><p className="font-bold">Sinux India Foundation</p><p className="mt-0.5 text-[11px] text-blue-100">CIN: {FOUNDATION_CONFIG.legal.cin}</p></div>
+            <a href={`mailto:${FOUNDATION_CONFIG.contact.email}`} className="text-xs text-blue-100 hover:text-white">{FOUNDATION_CONFIG.contact.email}</a>
+            <a href={`tel:${FOUNDATION_CONFIG.contact.phone}`} className="text-xs text-blue-100 hover:text-white">{FOUNDATION_CONFIG.contact.phone}</a>
+            <a href={FOUNDATION_CONFIG.website} className="text-xs text-blue-100 hover:text-white">www.sinuxindiafoundation.org</a>
+          </div>
+          <div className="mt-3 border-t border-white/20 pt-3 text-center text-xs italic text-blue-100">Together for a Compassionate and Progressive India 🇮🇳</div>
+        </footer>
       </div>
     </main>
   );
