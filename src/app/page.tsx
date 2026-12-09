@@ -134,7 +134,7 @@ export default function HomePage() {
                 Cow Protection & Shelter Care
               </h3>
               <ul className="text-xs text-stone-700 space-y-1 font-medium">
-                <li>• Gau Jeevan Ashray Development (Chandpura, Padariya Tula)</li>
+                <li>• Future Gaushala Planning (land and facility sought; not yet operational)</li>
                 <li>• Fodder & Rehabilitation Support for Abandoned Cattle</li>
               </ul>
               <Link href="/our-work#cow" className="inline-block pt-2 text-xs font-bold text-stone-900 hover:underline">
@@ -277,7 +277,7 @@ export default function HomePage() {
                 {lang === "hi" ? "गौ जीवन आश्रय एवं उपचार" : "Gau Jeevan Ashray & Medical Care"}
               </h3>
               <p className="text-sm text-stone-600 leading-relaxed">
-                चाँदपुरा (पड़रिया तुला) में घायल और निराश्रित गोवंश के सुरक्षित उपचार, चारा, पानी और आश्रय स्थल निर्माण को सशक्त बनाएँ।
+                लखीमपुर खीरी में घायल और निराश्रित गोवंश की देखभाल में सहयोग करें। भविष्य में स्थायी गौ-आश्रय स्थापित करने के लिए भूमि और संसाधन जुटाने में मदद करें। वर्तमान में संस्था के पास स्थायी गौशाला या परियोजना भूमि नहीं है।
               </p>
             </div>
             <Link
