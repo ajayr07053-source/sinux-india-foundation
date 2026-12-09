@@ -61,12 +61,18 @@ export default function CentralAdminDashboard() {
         router.push("/login");
         return;
       }
-      const { data: prof } = await supabase
-        .from("profiles")
-        .select("*")
-        .eq("id", user.id)
-        .single();
-      setProfile(prof || { full_name: user.email, role: "super_admin" });
+      const { data: member, error: memberError } = await supabase
+        .from("sif_admin_users")
+        .select("role,email")
+        .eq("user_id", user.id)
+        .eq("is_active", true)
+        .maybeSingle();
+      if (memberError || !member) {
+        await supabase.auth.signOut();
+        router.replace("/login?error=unauthorized");
+        return;
+      }
+      setProfile({ full_name: member.email || user.email, role: member.role });
       setAuthLoading(false);
       fetchAllRecords();
     };
