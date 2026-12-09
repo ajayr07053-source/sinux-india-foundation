@@ -328,6 +328,9 @@ export default function CentralAdminDashboard() {
             >
               ↻ Refresh
             </button>
+            <Link href="/admin/office" className="px-3 py-1.5 bg-[#2D6A4F] hover:bg-[#24583f] rounded font-bold">
+              SIF Digital Office
+            </Link>
             <Link href="/" className="px-3 py-1.5 bg-stone-800 hover:bg-stone-700 rounded">
               View Website
             </Link>
