@@ -4,6 +4,7 @@
   founder: "Ajay Kashyap",
   founderTitle: "Founder & President",
   address: "Padariya Tula, Bijuwa, Bhira, Lakhimpur Kheri, Uttar Pradesh - 262901",
+  website: "https://sinuxindiafoundation.org",
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Padariya+Tula+Bijuwa+Bhira+Lakhimpur+Kheri+Uttar+Pradesh+262901",
   contact: {
@@ -14,7 +15,7 @@
   },
   social: {
     youtube: "https://www.youtube.com/@SinuxIndiaFoundation",
-    instagram: "https://www.instagram.com/sinuxindiafoundation",
+    instagram: "https://www.instagram.com/sinuxindia",
     facebook: "https://www.facebook.com/sinuxindiafoundation",
   },
   legal: {
