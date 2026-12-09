@@ -1,19 +1,34 @@
 ﻿"use client";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { FOUNDATION_CONFIG } from "@/config/foundation";
+import { createClient } from "@/lib/supabase/client";
 export default function ContactPage() {
+  const supabase = useMemo(() => createClient(), []);
   const [lang, setLang] = useState<"hi" | "en">("hi");
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
   const [form, setForm] = useState({
     name: "",
     phone: "",
     subject: "General Inquiry",
     message: "",
   });
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitting(true);
+    setErrorMsg("");
+    const { error } = await supabase.from("contact_enquiries").insert({
+      name: form.name.trim(), phone: form.phone.trim(),
+      subject: form.subject, message: form.message.trim(),
+    });
+    setSubmitting(false);
+    if (error) {
+      setErrorMsg("संदेश अभी जमा नहीं हो पाया। कृपया कुछ देर बाद दोबारा प्रयास करें या फोन/WhatsApp करें।");
+      return;
+    }
     setSent(true);
   };
   // बिना किसी API शुल्क के लाइव Google Maps Embed URL
@@ -165,6 +180,7 @@ export default function ContactPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4 text-sm">
+                {errorMsg && <p role="alert" className="rounded-md border border-red-200 bg-red-50 p-3 text-xs text-red-800">{errorMsg}</p>}
                 <div>
                   <label className="block text-xs font-bold text-stone-700 mb-1">
                     पूरा नाम / Full Name *
@@ -219,9 +235,10 @@ export default function ContactPage() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-3 bg-[#C84B31] hover:bg-[#a93b24] text-white font-bold rounded-md transition"
+                  disabled={submitting}
+                className="w-full py-3 bg-[#C84B31] hover:bg-[#a93b24] text-white font-bold rounded-md transition disabled:opacity-60"
                 >
-                  {lang === "hi" ? "संदेश सबमिट करें" : "Submit Message"}
+                  {submitting ? (lang === "hi" ? "जमा हो रहा है..." : "Submitting...") : (lang === "hi" ? "संदेश सबमिट करें" : "Submit Message")}
                 </button>
               </form>
             )}
