@@ -103,38 +103,34 @@ export default function AboutPage() {
             </div>
           )}
         </section>
-        {/* 2. Mission, Vision & Values */}
-        <section id="mission" className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white p-6 rounded-xl border border-stone-200">
-            <h3 className="font-extrabold text-lg text-[#C84B31]">
-              {lang === "hi" ? "हमारा उद्देश्य (Mission)" : "Our Mission"}
-            </h3>
-            <p className="text-sm text-stone-700 mt-2 leading-relaxed">
-              {lang === "hi"
-                ? "बिना किसी दिखावे या झूठे दावों के, ग्रामीण समाज के सबसे ज़रूरतमंद वर्गों और बेजुबान पशुओं तक वास्तविक सहायता, शिक्षा और चिकित्सा पहुँचाना।"
-                : "To deliver genuine rescue, education, and medical support to rural communities and stray animals with complete accountability."}
-            </p>
+        {/* 2. Official Vision, Five Missions & Values */}
+        <section id="mission" className="space-y-6">
+          <div className="bg-[#232724] text-white p-6 sm:p-8 rounded-xl">
+            <span className="text-xs font-bold uppercase tracking-widest text-amber-400">{lang === "hi" ? "हमारी दृष्टि (Vision)" : "Our Vision"}</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold mt-2 leading-snug">{lang === "hi" ? "हर जीवन की रक्षा, हर बच्चे का भविष्य और हर समाज का सशक्तिकरण।" : "Protecting every life, nurturing every child's future and empowering every community."}</h2>
+          </div>
+          <div>
+            <h2 className="text-2xl font-extrabold mb-4">{lang === "hi" ? "हमारे पाँच प्रमुख मिशन" : "Our Five Core Missions"}</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                { hi: "1. गौसेवा एवं पशु कल्याण", en: "1. Cow & Animal Welfare", hiDesc: "घायल पशुओं के उपचार में सहायता, सड़क सुरक्षा, चारा-पानी सहयोग तथा भविष्य में आश्रय एवं पशु चिकित्सा सुविधाओं के विकास के प्रयास।", enDesc: "Treatment support, road safety, fodder and water assistance, and efforts toward future shelter and veterinary facilities." },
+                { hi: "2. शिक्षा एवं डिजिटल साक्षरता", en: "2. Education & Digital Literacy", hiDesc: "बच्चों और युवाओं के लिए शिक्षा, कंप्यूटर प्रशिक्षण, डिजिटल जागरूकता और कौशल विकास।", enDesc: "Education, computer training, digital awareness and skills development for children and youth." },
+                { hi: "3. स्वास्थ्य एवं चिकित्सा सहायता", en: "3. Health & Medical Support", hiDesc: "स्वास्थ्य एवं नेत्र जाँच शिविर, चिकित्सा जागरूकता और जरूरतमंदों को सहायता व रेफरल।", enDesc: "Health and eye-screening camps, awareness, assistance and referrals for people in need." },
+                { hi: "4. सामाजिक कल्याण एवं सशक्तिकरण", en: "4. Social Welfare & Empowerment", hiDesc: "बुजुर्गों, विधवाओं, दिव्यांगजनों, जरूरतमंद परिवारों, महिलाओं, बच्चों और युवाओं के लिए सहायता, सम्मान और सशक्तिकरण के प्रयास।", enDesc: "Support, dignity and empowerment for senior citizens, widows, persons with disabilities, families in need, women, children and youth." },
+                { hi: "5. पर्यावरण एवं स्वच्छ समाज", en: "5. Environment & Clean Communities", hiDesc: "पौधारोपण, जल संरक्षण, स्वच्छता और पर्यावरण जागरूकता।", enDesc: "Tree planting, water conservation, cleanliness and environmental awareness." }
+              ].map((m) => (
+                <div key={m.en} className="bg-white p-6 rounded-xl border border-stone-200">
+                  <h3 className="font-extrabold text-lg text-[#2D6A4F]">{lang === "hi" ? m.hi : m.en}</h3>
+                  <p className="text-sm text-stone-700 mt-2 leading-relaxed">{lang === "hi" ? m.hiDesc : m.enDesc}</p>
+                </div>
+              ))}
+            </div>
           </div>
           <div className="bg-white p-6 rounded-xl border border-stone-200">
-            <h3 className="font-extrabold text-lg text-[#2D6A4F]">
-              {lang === "hi" ? "हमारी दृष्टि (Vision)" : "Our Vision"}
-            </h3>
-            <p className="text-sm text-stone-700 mt-2 leading-relaxed">
-              {lang === "hi"
-                ? "एक ऐसा आत्मनिर्भर और संवेदनशील ग्रामीण परिवेश जहाँ कोई भी पशु उपचार के अभाव में न तड़पे और हर युवा को डिजिटल व कौशल शिक्षा मिले।"
-                : "A compassionate, self-reliant rural ecosystem where every injured animal receives timely care and youth have access to modern skills."}
-            </p>
+            <h3 className="font-extrabold text-lg text-amber-700">{lang === "hi" ? "हमारे सिद्धांत (Core Values)" : "Our Core Values"}</h3>
+            <p className="text-sm text-stone-700 mt-2 leading-relaxed">{lang === "hi" ? "पूर्ण पारदर्शिता, केवल सत्यापित तथ्यों पर आधारित जानकारी, गरिमा, समानता, अहिंसा, जवाबदेही और संसाधनों का जिम्मेदार उपयोग।" : "Transparency, verified information, dignity, equality, non-harm, accountability and responsible use of resources."}</p>
           </div>
-          <div className="bg-white p-6 rounded-xl border border-stone-200">
-            <h3 className="font-extrabold text-lg text-amber-700">
-              {lang === "hi" ? "हमारे सिद्धांत (Values)" : "Core Values"}
-            </h3>
-            <p className="text-sm text-stone-700 mt-2 leading-relaxed">
-              {lang === "hi"
-                ? "पूर्ण पारदर्शिता, Zero-Fabrication नीति (केवल प्रमाणित तथ्य), अहिंसा, और प्रत्येक दान का 100% सदुपयोग।"
-                : "Complete financial transparency, Zero-Fabrication policy (only verified facts), non-harm, and accountable utilization of every contribution."}
-            </p>
-          </div>
+          <p className="text-xs text-stone-500 leading-relaxed">{lang === "hi" ? "नोट: वर्तमान गतिविधियों और प्रस्तावित भविष्य की परियोजनाओं को अलग-अलग दर्शाया जाएगा। किसी योजना का उल्लेख उसके वर्तमान संचालन का दावा नहीं है।" : "Note: Ongoing activities and proposed future projects are identified separately. Mention of a plan does not imply it is currently operational."}</p>
         </section>
         {/* 3. Our Journey */}
         <section id="journey" className="bg-white p-6 sm:p-8 rounded-xl border border-stone-200 shadow-sm">
