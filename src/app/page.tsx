@@ -86,24 +86,28 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      {/* 3. Our Mission */}
-      <section className="max-w-4xl mx-auto py-16 px-4 text-center space-y-4">
-        <span className="text-xs font-extrabold uppercase tracking-widest text-[#C84B31]">
-          {lang === "hi" ? "हमारा उद्देश्य • Our Mission" : "Our Mission"}
-        </span>
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 leading-snug">
-          {lang === "hi"
-            ? "हम ग्रामीण समाज के आत्मसम्मान और संवेदनशीलता को जागृत करते हैं—ताकि बेजुबान पशुओं की रक्षा, निःशुल्क शिक्षा और स्वास्थ्य समाधान ज़मीनी भागीदारी से साकार हों।"
-            : "We ignite the self-worth and compassion of rural communities—mobilizing people as equal stakeholders to protect stray animals, expand digital education, and strengthen primary healthcare."}
-        </h2>
-        <div className="pt-2">
-          <Link
-            href="/about"
-            className="text-xs font-bold text-[#2D6A4F] hover:underline uppercase tracking-wider"
-          >
-            {lang === "hi" ? "संस्था का परिचय एवं कानूनी विवरण →" : "Discover More About SIF →"}
-          </Link>
+      {/* 3. Official Vision & Five Missions */}
+      <section className="max-w-7xl mx-auto py-16 px-4">
+        <div className="text-center max-w-4xl mx-auto mb-10 space-y-3">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-[#C84B31]">{lang === "hi" ? "हमारा Vision एवं पाँच प्रमुख Missions" : "Our Vision & Five Missions"}</span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900">{lang === "hi" ? "हर जीवन की रक्षा, हर बच्चे का भविष्य और हर समाज का सशक्तिकरण।" : "Protecting every life, nurturing every child's future and empowering every community."}</h2>
         </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {[
+            { hi: "गौसेवा एवं पशु कल्याण", en: "Cow & Animal Welfare", hiDesc: "घायल पशुओं के उपचार में सहायता, सड़क सुरक्षा, चारा-पानी सहयोग तथा भविष्य की आश्रय एवं चिकित्सा योजनाएँ।", enDesc: "Treatment support, road safety, fodder and water assistance, and proposed shelter and veterinary initiatives." },
+            { hi: "शिक्षा एवं डिजिटल साक्षरता", en: "Education & Digital Literacy", hiDesc: "बच्चों और युवाओं के लिए शिक्षा, कंप्यूटर प्रशिक्षण, डिजिटल जागरूकता और कौशल विकास।", enDesc: "Education, computer training, digital awareness and skills development for children and youth." },
+            { hi: "स्वास्थ्य एवं चिकित्सा सहायता", en: "Health & Medical Support", hiDesc: "स्वास्थ्य एवं नेत्र जाँच शिविर, चिकित्सा जागरूकता और जरूरतमंदों को सहायता व रेफरल।", enDesc: "Health and eye-screening camps, awareness, assistance and referrals for people in need." },
+            { hi: "सामाजिक कल्याण एवं सशक्तिकरण", en: "Social Welfare & Empowerment", hiDesc: "बुजुर्गों, विधवाओं, दिव्यांगजनों, जरूरतमंद परिवारों, महिलाओं, बच्चों और युवाओं के लिए सहायता एवं सशक्तिकरण।", enDesc: "Support and empowerment for senior citizens, widows, persons with disabilities, families in need, women, children and youth." },
+            { hi: "पर्यावरण एवं स्वच्छ समाज", en: "Environment & Clean Communities", hiDesc: "पौधारोपण, जल संरक्षण, स्वच्छता और पर्यावरण जागरूकता।", enDesc: "Tree planting, water conservation, cleanliness and environmental awareness." }
+          ].map((m, i) => (
+            <div key={m.en} className="p-6 rounded-xl bg-white border border-stone-200 shadow-sm space-y-2">
+              <span className="text-xs font-extrabold text-[#C84B31]">MISSION 0{i + 1}</span>
+              <h3 className="text-lg font-extrabold text-stone-900">{lang === "hi" ? m.hi : m.en}</h3>
+              <p className="text-sm text-stone-600 leading-relaxed">{lang === "hi" ? m.hiDesc : m.enDesc}</p>
+            </div>
+          ))}
+        </div>
+        <div className="text-center pt-7"><Link href="/about#mission" className="text-xs font-bold text-[#2D6A4F] hover:underline">{lang === "hi" ? "मिशन, विजन और संस्था का परिचय देखें →" : "Explore our mission, vision and organization →"}</Link></div>
       </section>
       {/* 4. Problems We Solve */}
       <section className="bg-white border-y border-stone-200 py-16 px-4">
